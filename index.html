@@ -1,0 +1,247 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Ahmed & Asmaa · Wedding Invitation</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- PAGE 1 · LOADING SCREEN -->
+  <section id="page-loading" class="page active">
+    <div class="loading-bg"></div>
+    <div class="particles" id="particles"></div>
+    <div class="loading-content">
+      <div class="crest-wrapper">
+        <div class="crest-glow"></div>
+        <img id="crest-img" class="crest-img" loading="lazy" alt="Royal Crest">
+      </div>
+      <div class="loading-bar-wrap">
+        <div class="loading-bar" id="loading-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 2 · DOOR SCENE -->
+  <section id="page-door" class="page">
+    <div class="door-static-bg"></div>
+    <div class="door-bg-wrap">
+      <video id="door-gif" class="door-gif" autoplay muted playsinline></video>
+      <div class="door-overlay" id="door-overlay"></div>
+      <div class="door-glow-ring" id="door-glow-ring"></div>
+    </div>
+    <div class="door-top-text">
+      <p class="door-pre en-text">Together with their families</p>
+      <p class="door-pre ar-text">بمشاركة عائلتيهما</p>
+      <p class="door-names-hero">
+        <span class="groom-name-en"></span>
+        <span class="amp-hero">&amp;</span>
+        <span class="bride-name-en"></span>
+      </p>
+      <p class="door-names-hero ar-text" style="font-family: 'Amiri', serif">
+        <span class="groom-name-ar"></span>
+        <span class="amp-hero">&amp;</span>
+        <span class="bride-name-ar"></span>
+      </p>
+      <p class="door-subtitle en-text">invite you to open the door to their celebration</p>
+      <p class="door-subtitle ar-text">يدعوانكم لفتح باب الاحتفال</p>
+    </div>
+    <button id="knock-btn" class="knock-btn" aria-label="Knock">
+      <span class="knock-emoji">🚪</span>
+      <span class="knock-label en-text">Knock</span>
+      <span class="knock-label ar-text">إطرق</span>
+    </button>
+    <div class="lang-toggle-wrap door-lang">
+      <button id="lang-btn-door" class="lang-btn">العربية / EN</button>
+    </div>
+  </section>
+
+  <!-- PAGE 3 · WEDDING DETAILS -->
+  <section id="page-details" class="page">
+    <div class="details-bg"></div>
+    <div class="petals-wrap" id="petals"></div>
+
+    <div class="lang-toggle-wrap details-lang">
+      <button id="lang-btn-details" class="lang-btn">العربية / EN</button>
+    </div>
+
+    <!-- MUSIC CONTROL BUTTON -->
+    <button id="music-control-btn" class="music-control-btn" aria-label="Music Control">
+      <span class="music-icon">🔊</span>
+      <span class="music-text en-text">Music On</span>
+      <span class="music-text ar-text">موسيقى</span>
+    </button>
+
+    <!-- Hero Invitation Text -->
+    <div class="details-hero">
+      <div class="hero-crest-mini">
+        <img id="hero-crest-img" alt="Crest" loading="lazy" class="logo">
+      </div>
+      <p class="invite-pre en-text"><br><br><br>Together with their families</p>
+      <p class="invite-pre ar-text">بمشاركة عائلتيهما</p>
+      <div class="hero-names">
+        <span class="name-left en-text groom-name-en"></span>
+        <span class="name-left ar-text groom-name-ar"></span>
+        <span class="ampersand">&amp;</span>
+        <span class="name-right en-text bride-name-en"></span>
+        <span class="name-right ar-text bride-name-ar"></span>
+      </div>
+      <p class="invite-body en-text">invite you to the celebration of their Wedding</p>
+      <p class="invite-body ar-text">يدعوانكم للاحتفال بزفافهما</p>
+      <div class="ornament-line">
+        <span></span>
+        <div class="diamond-sm">◆</div>
+        <span></span>
+      </div>
+      <p class="hero-event en-text">Wedding Ceremony</p>
+      <p class="hero-event ar-text">حفل زفاف</p>
+    </div>
+
+    <!-- Event Detail Cards -->
+    <div class="details-cards">
+      <!-- Date Card + COUNTDOWN TIMER + IMAGE -->
+      <div class="detail-card" style="--delay: 0.1s">
+        <h3 class="card-title">HAPPILY EVER BEGINS AFTER</h3>
+        <div class="card-label en-text">Date:</div>
+        <div class="card-label ar-text">التاريخ</div>
+        <div class="card-value en-text wedding-date-en"></div>
+        <div class="card-value ar-text wedding-date-ar"></div>
+
+        <!-- COUNTDOWN SECTION -->
+        <div class="countdown-container" id="countdown-container">
+          <div class="countdown-label en-text">Days until celebration</div>
+          <div class="countdown-label ar-text">الأيام المتبقية</div>
+          <div class="countdown-timer" id="countdown-timer">
+            <div class="time-block">
+              <div class="time-number" id="days">00</div>
+              <div class="time-unit en-text">Days</div>
+              <div class="time-unit ar-text">يوم</div>
+            </div>
+            <div class="time-block">
+              <div class="time-number" id="hours">00</div>
+              <div class="time-unit en-text">Hours</div>
+              <div class="time-unit ar-text">ساعة</div>
+            </div>
+            <div class="time-block">
+              <div class="time-number" id="minutes">00</div>
+              <div class="time-unit en-text">Minutes</div>
+              <div class="time-unit ar-text">دقيقة</div>
+            </div>
+            <div class="time-block">
+              <div class="time-number" id="seconds">00</div>
+              <div class="time-unit en-text">Seconds</div>
+              <div class="time-unit ar-text">ثانية</div>
+            </div>
+          </div>
+          <div class="countdown-message en-text" id="countdown-message"></div>
+          <div class="countdown-message ar-text" id="countdown-message-ar"></div>
+        </div>
+        <img src="assets/images/date.webp" alt="Decorative" class="card-image" loading="lazy">
+      </div>
+
+      <!-- Venue Card + IMAGE -->
+      <div class="detail-card" style="--delay: 0.3s">
+        <h3 class="card-title">LOCATION</h3>
+        <div class="card-label en-text">Venue</div>
+        <div class="card-label ar-text">المكان</div>
+        <div class="card-value en-text wedding-location-en"></div>
+        <div class="card-value ar-text wedding-location-ar"></div>
+        <br>
+        <div class="card-label en-text">Time</div>
+        <div class="card-label ar-text">الوقت</div>
+        <div class="card-value wedding-time"></div>
+        <p>ON The Beach</p>
+        <br>
+        <img src="assets/images/time-of-hall.jpg" alt="Hall decoration" class="card-image" loading="lazy">
+        <br>
+        <a href="#" target="_blank" class="map-btn wedding-map-btn en-text">🗺 View Location</a>
+        <a href="#" target="_blank" class="map-btn wedding-map-btn ar-text">🗺 عرض الموقع</a>
+      </div>
+    </div>
+
+    <!-- NEW SOCIAL FOOTER SECTION -->
+    <footer class="footer">
+      <div class="ornament-line">
+        <span></span>
+        <div class="diamond-sm">◆</div>
+        <span></span>
+      </div>
+      
+      <!-- SOCIAL MEDIA LINKS -->
+      <div class="social-footer">
+        <div class="social-links" id="social-links-container">
+          <!-- WhatsApp -->
+          <a href="#" id="social-whatsapp" class="social-icon" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12.032 2.004c-5.514 0-9.996 4.48-10.002 9.994-.002 1.762.456 3.488 1.325 4.992L2 22l5.286-1.342c1.46.795 3.106 1.212 4.78 1.212h.004c5.51 0 9.994-4.482 9.996-9.996s-4.48-9.994-9.994-9.994zm0 18.392c-1.49 0-2.958-.404-4.23-1.166l-.304-.18-3.136.796.84-3.056-.198-.315a8.228 8.228 0 0 1-1.286-4.38c.005-4.536 3.692-8.22 8.23-8.22 4.53 0 8.22 3.688 8.22 8.22-.004 4.532-3.69 8.22-8.22 8.22zm4.508-6.16c-.246-.124-1.458-.718-1.684-.8-.226-.082-.39-.124-.554.124-.164.248-.636.8-.78.964-.144.164-.288.184-.534.062-.246-.124-1.038-.382-1.976-1.218-.73-.652-1.222-1.456-1.364-1.702-.144-.246-.016-.378.108-.5.108-.108.248-.276.372-.414.124-.138.164-.248.246-.414.082-.166.042-.31-.02-.434-.062-.124-.554-1.336-.76-1.828-.2-.48-.404-.414-.554-.422l-.476-.01c-.164 0-.43.062-.654.31-.225.248-.86.84-.86 2.05 0 1.21.88 2.38 1.004 2.544.124.164 1.732 2.642 4.194 3.704.585.252 1.044.403 1.402.516.588.186 1.124.16 1.548.098.472-.07 1.458-.596 1.664-1.17.206-.574.206-1.066.144-1.17-.062-.102-.226-.166-.472-.29z"/>
+            </svg>
+            <span class="social-label en-text">WhatsApp</span>
+            <span class="social-label ar-text">واتساب</span>
+          </a>
+          <!-- Phone -->
+          <a href="#" id="social-phone" class="social-icon" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+            </svg>
+            <span class="social-label en-text">Call Us</span>
+            <span class="social-label ar-text">اتصل بنا</span>
+          </a>
+          <!-- TikTok -->
+          <a href="#" id="social-tiktok" class="social-icon" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 15.58a6.34 6.34 0 0 0 10.86 4.7 6.34 6.34 0 0 0 1.73-4.38v-7.5a8.32 8.32 0 0 0 4.99 1.58V6.69z"/>
+            </svg>
+            <span class="social-label en-text">TikTok</span>
+            <span class="social-label ar-text">تيك توك</span>
+          </a>
+          <!-- Instagram -->
+          <a href="#" id="social-instagram" class="social-icon" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM12 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+            </svg>
+            <span class="social-label en-text">Instagram</span>
+            <span class="social-label ar-text">انستجرام</span>
+          </a>
+          <!-- Facebook -->
+          <a href="#" id="social-facebook" class="social-icon" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+            </svg>
+            <span class="social-label en-text">Facebook</span>
+            <span class="social-label ar-text">فيسبوك</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Phone Number Display -->
+      <div class="phone-number-footer" id="phone-number-footer">
+        <span class="phone-label en-text">📞 Contact us:</span>
+        <span class="phone-label ar-text">📞 اتصل بنا:</span>
+        <a href="#" id="phone-number-link" class="phone-number-link"></a>
+      </div>
+
+      <div class="ornament-line">
+        <span></span>
+        <div class="diamond-sm">◆</div>
+        <span></span>
+      </div>
+      
+      <p class="footer-text en-text">
+        <span class="groom-name-en"></span> &amp; <span class="bride-name-en"></span> · <span class="wedding-year"></span>
+      </p>
+      <p class="footer-text ar-text">
+        <span class="groom-name-ar"></span> و <span class="bride-name-ar"></span> · <span class="wedding-year-ar"></span>
+      </p>
+      
+      <!-- Designer Credit -->
+      <p class="designer-credit">Designed with love by Loventa</p>
+    </footer>
+  </section>
+
+  <audio id="bg-music" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
